@@ -128,4 +128,4 @@ Team project. Contributors in the commit history:
 
 ## License
 
-[GNU AGPL-3.0](LICENSE), the license of the upstream repository.
+[MIT](LICENSE).
