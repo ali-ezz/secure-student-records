@@ -23,7 +23,7 @@ DATABASE_CONFIG = {
         'server': 'localhost',
         'database': 'SRMS_SecureDB',
         'username': 'SA',
-        'password': 'YourPassword123!',
+        'password': os.environ.get('SQLSERVER_PASSWORD', ''),
         'driver': 'ODBC Driver 18 for SQL Server',
         'trusted_connection': False,
         'trust_certificate': True

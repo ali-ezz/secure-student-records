@@ -101,7 +101,7 @@ class PremiumApp:
         badges_frame = tk.Frame(brand, bg=self.theme['bg_secondary'])
         badges_frame.pack(pady=30)
         
-        for badge in ['🛡️RBAC', '🔒MLS', '🔑AES-256', '📊SQL Server']:
+        for badge in ['🛡️RBAC', '🔒MLS', '🔑Encryption', '📊SQL Server']:
             badge_label = tk.Label(badges_frame, text=badge,
                                    font=('Segoe UI', 10, 'bold'),
                                    bg=self.theme['card'], fg=self.theme['accent_light'],

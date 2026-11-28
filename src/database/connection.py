@@ -14,16 +14,17 @@ from config import DATABASE_PATH
 # DATABASE CONFIGURATION - CHANGE HERE TO SWITCH BACKENDS
 # =================================================================
 
-# Options: 'sqlite' or 'sqlserver'
-DATABASE_TYPE = 'sqlserver'
+# Options: 'sqlite' (default) or 'sqlserver'. Set with the DATABASE_TYPE env var.
+DATABASE_TYPE = os.environ.get('DATABASE_TYPE', 'sqlite').lower()
 
-# SQL Server connection settings
+# SQL Server connection settings, read from environment variables.
+# The defaults are DEMO ONLY values for a local throwaway container.
 SQLSERVER_CONFIG = {
-    'server': 'localhost',
-    'port': 1433,
-    'database': 'SRMS_SecureDB',
-    'user': 'SA',
-    'password': 'Srms@2024!',
+    'server': os.environ.get('SQLSERVER_HOST', 'localhost'),
+    'port': int(os.environ.get('SQLSERVER_PORT', '1433')),
+    'database': os.environ.get('SQLSERVER_DATABASE', 'SRMS_SecureDB'),
+    'user': os.environ.get('SQLSERVER_USER', 'SA'),
+    'password': os.environ.get('SQLSERVER_PASSWORD', 'Srms@2024!'),  # DEMO ONLY
 }
 
 # =================================================================

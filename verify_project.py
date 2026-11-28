@@ -139,7 +139,7 @@ def verify_security_models():
         encrypted = em.encrypt(test_data)
         decrypted = em.decrypt(encrypted)
         works = decrypted == test_data
-        print_check("Encryption - AES-256", works, "Encrypt/Decrypt working")
+        print_check("Encryption - Fernet (AES-128)", works, "Encrypt/Decrypt working")
         checks.append(works)
     except Exception as e:
         print_check("Encryption", False, str(e))

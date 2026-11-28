@@ -24,6 +24,8 @@ pip-wheel-metadata/
 # Database files
 *.sqlite3
 *.db
+# demo database with fictional users, needed to run the demo
+!database/srms.db
 *.bak
 
 # Environment variables

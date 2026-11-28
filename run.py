@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).parent.absolute()
-SQL_DIR = PROJECT_DIR / "sql"
+SQL_DIR = PROJECT_DIR / "database"
 
 # SQL files to open (in order)
 SQL_FILES = [
@@ -65,7 +65,7 @@ def open_dbeaver():
     sql_paths = [str(SQL_DIR / sql_file) for sql_file in SQL_FILES if (SQL_DIR / sql_file).exists()]
     
     if not sql_paths:
-        print("⚠️  No SQL files found in sql/ directory")
+        print("⚠️  No SQL files found in database/ directory")
         return False
     
     print(f"✓ Opening {len(sql_paths)} SQL files in DBeaver...")

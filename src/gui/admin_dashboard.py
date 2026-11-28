@@ -240,7 +240,7 @@ class AdminDashboard(ttk.Frame):
         models = [
             ("✅ RBAC", "5 roles with granular permissions"),
             ("✅ MLS", "Bell-LaPadula (No Read Up)"),
-            ("✅ Encryption", "AES-256 for sensitive data"),
+            ("✅ Encryption", "Fernet (app), AES-256 (SQL Server)"),
             ("✅ Inference Control", "Min 3 records for statistics"),
             ("✅ Flow Control", "Prevent data downflow"),
         ]
@@ -1033,7 +1033,7 @@ Database Security Term Project - Phase 2
 Implements 5 Security Models:
 • RBAC - Role-Based Access Control
 • MLS - Multilevel Security (Bell-LaPadula)
-• Encryption - AES-256 for sensitive data
+• Encryption - Fernet (app), AES-256 (SQL Server)
 • Inference Control - Prevent data deduction
 • Flow Control - Prevent data downflow
 

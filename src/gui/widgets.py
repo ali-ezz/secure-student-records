@@ -434,7 +434,7 @@ class HelpWidget(ttk.Frame):
             'content': '''
 • RBAC: Role-Based Access Control
 • MLS: Multilevel Security (Bell-LaPadula)
-• Encryption: AES-256 for sensitive data
+• Encryption: Fernet (app), AES-256 (SQL Server)
 • 2FA: Two-Factor Authentication
 • Password Hashing: bcrypt with salt
             '''

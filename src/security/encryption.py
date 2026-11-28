@@ -1,6 +1,6 @@
 """
 SRMS - Encryption Manager
-AES-256 Encryption for sensitive data
+Fernet encryption (AES-128-CBC with HMAC-SHA256) for sensitive data
 """
 
 import os
@@ -16,10 +16,10 @@ import bcrypt
 
 class EncryptionManager:
     """
-    Manages AES-256 encryption for sensitive data and password hashing.
+    Manages Fernet encryption for sensitive data and password hashing.
     
     Security Features:
-    - AES-256 symmetric encryption for data at rest
+    - Fernet (AES-128-CBC + HMAC-SHA256) for data at rest
     - bcrypt password hashing with salt
     - Secure key derivation using PBKDF2
     """
@@ -51,7 +51,9 @@ class EncryptionManager:
             Base64-encoded derived key
         """
         if salt is None:
-            salt = b'SRMS_SECURE_SALT_2024'  # In production, use unique salt per deployment
+            # DEMO ONLY default. Set SRMS_ENCRYPTION_SALT for any other use.
+            # Changing it makes data encrypted with the old salt unreadable.
+            salt = os.environ.get('SRMS_ENCRYPTION_SALT', 'SRMS_SECURE_SALT_2024').encode()
         
         kdf = PBKDF2HMAC(
             algorithm=hashes.SHA256(),
@@ -65,7 +67,7 @@ class EncryptionManager:
     
     def encrypt(self, plaintext: str) -> str:
         """
-        Encrypt plaintext data using AES-256.
+        Encrypt plaintext data using Fernet.
         
         Args:
             plaintext: String to encrypt
@@ -83,7 +85,7 @@ class EncryptionManager:
     
     def decrypt(self, ciphertext: str) -> str:
         """
-        Decrypt ciphertext data using AES-256.
+        Decrypt ciphertext data using Fernet.
         
         Args:
             ciphertext: Base64-encoded encrypted string
@@ -179,7 +181,7 @@ def get_encryption_manager() -> EncryptionManager:
     """Get or create the global encryption manager."""
     global _encryption_manager
     if _encryption_manager is None:
-        # In production, get key from environment variable
+        # The default is DEMO ONLY (it matches the committed demo database).
         master_key = os.environ.get('SRMS_MASTER_KEY', 'SRMS_DEFAULT_SECURE_KEY_2024')
         _encryption_manager = EncryptionManager(master_key)
     return _encryption_manager

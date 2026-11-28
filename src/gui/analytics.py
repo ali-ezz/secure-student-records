@@ -350,7 +350,7 @@ class SettingsPage(ttk.Frame):
         
         info_text = """
 • Active Security Models: RBAC, MLS, Inference Control, Flow Control, Encryption
-• Encryption Algorithm: AES-256
+• Encryption: Fernet (app), AES-256 (SQL Server)
 • Password Hashing: bcrypt with salt
 • MLS Mode: Bell-LaPadula (No Read Up + No Write Down)
         """
@@ -429,7 +429,7 @@ class SettingsPage(ttk.Frame):
 ║     ✅ Multilevel Security (Bell-LaPadula)                   ║
 ║     ✅ Inference Control                                     ║
 ║     ✅ Flow Control                                          ║
-║     ✅ AES-256 Encryption                                    ║
+║     ✅ Field Encryption                                      ║
 ║     ✅ bcrypt Password Hashing                               ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝

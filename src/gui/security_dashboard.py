@@ -347,7 +347,7 @@ class SecurityDashboard(ttk.Frame):
     def _create_encryption_card(self):
         """Create Encryption card"""
         content = self._create_security_card(
-            self.scrollable, "Encryption (AES-256)", "🔑", "#4cc9f0"
+            self.scrollable, "SQL Server Encryption (AES-256)", "🔑", "#4cc9f0"
         )
         
         tk.Label(content, text="Symmetric key encryption for data at rest",
@@ -592,7 +592,7 @@ Encryption PASSED! ✓"""
 ║  ✅ MLS (Bell-LaPadula)        : ACTIVE              ║
 ║  ✅ Inference Control          : ACTIVE              ║
 ║  ✅ Flow Control               : ACTIVE              ║
-║  ✅ Encryption (AES-256)       : ACTIVE              ║
+║  ✅ SQL Server AES-256         : ACTIVE              ║
 ║  ✅ Part B (Role Workflow)     : ACTIVE              ║
 ║                                                      ║
 ║  📈 Statistics                                       ║

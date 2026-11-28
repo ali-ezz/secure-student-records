@@ -91,7 +91,7 @@ PERMISSION_MATRIX = {
 MIN_QUERY_SET_SIZE = 3  # Minimum records for aggregate queries
 
 # Encryption Settings
-ENCRYPTION_KEY_SIZE = 32  # AES-256
+ENCRYPTION_KEY_SIZE = 32  # 32-byte Fernet key: AES-128-CBC + HMAC-SHA256
 SALT_SIZE = 16
 
 # Flow Control - Actions blocked for classified data

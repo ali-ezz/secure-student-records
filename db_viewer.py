@@ -336,7 +336,7 @@ def home():
                 <tr><th>Model</th><th>Status</th><th>Description</th></tr>
                 <tr><td>RBAC</td><td><span class="badge badge-success">Active</span></td><td>5 roles with permissions</td></tr>
                 <tr><td>MLS</td><td><span class="badge badge-success">Active</span></td><td>Bell-LaPadula enforcement</td></tr>
-                <tr><td>Encryption</td><td><span class="badge badge-success">Active</span></td><td>AES-256 symmetric key</td></tr>
+                <tr><td>Encryption</td><td><span class="badge badge-success">Active</span></td><td>SQL Server: AES-256 key; SQLite: Fernet (AES-128)</td></tr>
                 <tr><td>Inference Control</td><td><span class="badge badge-success">Active</span></td><td>Min 3 records for stats</td></tr>
                 <tr><td>Flow Control</td><td><span class="badge badge-success">Active</span></td><td>Prevent data downflow</td></tr>
             </table>
@@ -742,4 +742,6 @@ if __name__ == '__main__':
     print("  Open in browser: http://localhost:5000")
     print("="*60 + "\n")
     
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Local only by default: this viewer has no login and runs raw SQL.
+    app.run(host=os.environ.get('SRMS_VIEWER_HOST', '127.0.0.1'),
+            port=int(os.environ.get('SRMS_VIEWER_PORT', '5000')), debug=False)

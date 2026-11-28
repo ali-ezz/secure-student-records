@@ -85,7 +85,7 @@ class EnhancedLoginFrame(ttk.Frame):
         badges_frame = ttk.Frame(header_frame)
         badges_frame.pack(pady=10)
         
-        badges = ['🛡️ RBAC', '🔒 MLS', '🔑 AES-256', '🚫 Inference', '⚡ Flow']
+        badges = ['🛡️ RBAC', '🔒 MLS', '🔑 Encryption', '🚫 Inference', '⚡ Flow']
         for badge in badges:
             if HAS_TTKBOOTSTRAP:
                 lbl = ttk.Label(badges_frame, text=badge, font=('Segoe UI', 9), bootstyle="info")
@@ -311,7 +311,7 @@ class EnhancedLoginFrame(ttk.Frame):
         
         ttk.Label(
             footer_frame,
-            text="🔒 Connection Secured • AES-256 Encrypted",
+            text="🔒 SRMS • Encrypted fields",
             font=('Segoe UI', 9)
         ).pack()
     

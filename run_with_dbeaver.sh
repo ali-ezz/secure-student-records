@@ -2,7 +2,7 @@
 # 🚀 SRMS Project Launcher
 # Opens DBeaver with SQL files and runs the GUI application
 
-PROJECT_DIR="/home/Ahmed-abobakr/Downloads/DS_ahmed"
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$PROJECT_DIR"
 
 echo "=================================================="
@@ -13,11 +13,11 @@ echo ""
 
 # SQL Files to open in DBeaver
 SQL_FILES=(
-    "$PROJECT_DIR/sql/sqlserver_schema.sql"
-    "$PROJECT_DIR/sql/sqlserver_roles.sql"
-    "$PROJECT_DIR/sql/sqlserver_views.sql"
-    "$PROJECT_DIR/sql/sqlserver_procedures.sql"
-    "$PROJECT_DIR/sql/sqlserver_sample_data.sql"
+    "$PROJECT_DIR/database/sqlserver_schema.sql"
+    "$PROJECT_DIR/database/sqlserver_roles.sql"
+    "$PROJECT_DIR/database/sqlserver_views.sql"
+    "$PROJECT_DIR/database/sqlserver_procedures.sql"
+    "$PROJECT_DIR/database/sqlserver_sample_data.sql"
 )
 
 # Check if DBeaver is installed

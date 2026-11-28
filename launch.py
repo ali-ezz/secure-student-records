@@ -13,6 +13,9 @@ from pathlib import Path
 
 # Project directory
 PROJECT_DIR = Path(__file__).parent.absolute()
+# DEMO ONLY default; set SQLSERVER_PASSWORD to override.
+SA_PASSWORD = os.environ.get('SQLSERVER_PASSWORD', 'Srms@2024!')
+os.environ.setdefault('DATABASE_TYPE', 'sqlserver')
 os.chdir(PROJECT_DIR)
 
 # Colors
@@ -59,7 +62,7 @@ def start_docker():
         subprocess.run([
             'docker', 'run',
             '-e', 'ACCEPT_EULA=Y',
-            '-e', 'MSSQL_SA_PASSWORD=Srms@2024!',
+            '-e', f'MSSQL_SA_PASSWORD={SA_PASSWORD}',
             '-p', '1433:1433',
             '--name', 'sqlserver2022',
             '--hostname', 'sqlserver',
@@ -75,7 +78,7 @@ def start_docker():
         test = subprocess.run([
             'docker', 'exec', 'sqlserver2022',
             '/opt/mssql-tools18/bin/sqlcmd',
-            '-S', 'localhost', '-U', 'SA', '-P', 'Srms@2024!', '-C',
+            '-S', 'localhost', '-U', 'SA', '-P', SA_PASSWORD, '-C',
             '-Q', 'SELECT 1'
         ], capture_output=True, timeout=5)
         
@@ -93,11 +96,11 @@ def start_dbeaver():
     print_step(2, 5, "Starting DBeaver...")
     
     sql_files = [
-        PROJECT_DIR / "sql/sqlserver_schema.sql",
-        PROJECT_DIR / "sql/sqlserver_roles.sql",
-        PROJECT_DIR / "sql/sqlserver_views.sql",
-        PROJECT_DIR / "sql/sqlserver_procedures_fixed.sql",
-        PROJECT_DIR / "sql/sqlserver_sample_data.sql",
+        PROJECT_DIR / "database/sqlserver_schema.sql",
+        PROJECT_DIR / "database/sqlserver_roles.sql",
+        PROJECT_DIR / "database/sqlserver_views.sql",
+        PROJECT_DIR / "database/sqlserver_procedures_fixed.sql",
+        PROJECT_DIR / "database/sqlserver_sample_data.sql",
     ]
     
     # Find DBeaver

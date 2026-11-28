@@ -402,7 +402,7 @@ SQLSERVER_CONFIG = {
     'server': 'localhost',
     'database': 'SRMS',
     'username': 'sa',
-    'password': 'YourPassword123!',
+    'password': os.environ.get('SQLSERVER_PASSWORD', ''),
     'driver': 'ODBC Driver 17 for SQL Server',
     'trusted_connection': False  # Set to True for Windows Auth
 }

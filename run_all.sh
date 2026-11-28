@@ -1,4 +1,8 @@
 #!/bin/bash
+# DEMO ONLY default; set SQLSERVER_PASSWORD to override.
+export SQLSERVER_PASSWORD="${SQLSERVER_PASSWORD:-Srms@2024!}"
+export DATABASE_TYPE="${DATABASE_TYPE:-sqlserver}"
+
 # ========================================
 # 🚀 SRMS - Master Launcher
 # Starts EVERYTHING with one command!
@@ -6,7 +10,7 @@
 
 set -e  # Exit on error
 
-PROJECT_DIR="/home/Ahmed-abobakr/Downloads/DS_ahmed"
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$PROJECT_DIR"
 
 # Colors for output
@@ -33,7 +37,7 @@ if ! docker ps | grep -q sqlserver2022; then
         docker start sqlserver2022 > /dev/null 2>&1
     else
         echo "  → SQL Server container not found, creating..."
-        docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Srms@2024!" \
+        docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=$SQLSERVER_PASSWORD" \
             -p 1433:1433 --name sqlserver2022 --hostname sqlserver \
             -d mcr.microsoft.com/mssql/server:2022-latest > /dev/null 2>&1
     fi
@@ -45,7 +49,7 @@ else
 fi
 
 # Test connection
-if docker exec sqlserver2022 /opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P 'Srms@2024!' -C -Q "SELECT 1" > /dev/null 2>&1; then
+if docker exec sqlserver2022 /opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P "$SQLSERVER_PASSWORD" -C -Q "SELECT 1" > /dev/null 2>&1; then
     echo -e "  ${GREEN}✓ SQL Server is ready!${NC}"
 else
     echo -e "  ${YELLOW}⚠ SQL Server connection test failed, but continuing...${NC}"
@@ -59,11 +63,11 @@ echo ""
 echo -e "${GREEN}[2/5] Starting DBeaver...${NC}"
 
 SQL_FILES=(
-    "$PROJECT_DIR/sql/sqlserver_schema.sql"
-    "$PROJECT_DIR/sql/sqlserver_roles.sql"
-    "$PROJECT_DIR/sql/sqlserver_views.sql"
-    "$PROJECT_DIR/sql/sqlserver_procedures_fixed.sql"
-    "$PROJECT_DIR/sql/sqlserver_sample_data.sql"
+    "$PROJECT_DIR/database/sqlserver_schema.sql"
+    "$PROJECT_DIR/database/sqlserver_roles.sql"
+    "$PROJECT_DIR/database/sqlserver_views.sql"
+    "$PROJECT_DIR/database/sqlserver_procedures_fixed.sql"
+    "$PROJECT_DIR/database/sqlserver_sample_data.sql"
 )
 
 if command -v dbeaver &> /dev/null || command -v dbeaver-ce &> /dev/null; then

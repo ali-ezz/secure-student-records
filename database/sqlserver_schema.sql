@@ -34,6 +34,7 @@ GO
 -- Create Master Key (if not exists)
 IF NOT EXISTS (SELECT * FROM sys.symmetric_keys WHERE name = '##MS_DatabaseMasterKey##')
 BEGIN
+    -- DEMO ONLY password. Replace it before using this script outside a local demo.
     CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'SRMS_MasterKey_2024!@#$';
     PRINT '✓ Master Key created';
 END
